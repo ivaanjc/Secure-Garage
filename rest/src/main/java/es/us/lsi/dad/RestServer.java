@@ -428,8 +428,9 @@ public class RestServer extends AbstractVerticle {
 	        });
 	        // Genera 'number' de sensores sintéticos y los agrega al mapa de sensores
 	        IntStream.range(0, number).forEach(elem -> {
-	            int idSensor = rnd.nextInt();
-	            sensors.put(idSensor, new SensorEntity(idSensor, rnd.nextInt(), Calendar.getInstance().getTimeInMillis() + idSensor, rnd.nextDouble(), rnd.nextInt()));
+	            int idSensor = rnd.nextInt(Integer.MAX_VALUE) + 1;
+	            int estado = rnd.nextInt(2);
+	            sensors.put(idSensor, new SensorEntity(idSensor, estado, Calendar.getInstance().getTimeInMillis() + idSensor, rnd.nextDouble(), rnd.nextInt()));
 	        });
 	        // Genera 'number' de actuadores sintéticos y los agrega al mapa de actuadores
 	        IntStream.range(0, number).forEach(elem -> {
