@@ -1,1 +1,1 @@
-![Texto Alternativo](logo.png)
+![Texto Alternativo](logoproyecto.png)
