@@ -53,10 +53,12 @@ CREATE TABLE IF NOT EXISTS `placas` (
   CONSTRAINT `placas_ibfk_3` FOREIGN KEY (`idServo`) REFERENCES `servo` (`id`),
   CONSTRAINT `placas_ibfk_4` FOREIGN KEY (`idLed`) REFERENCES `led` (`id`),
   CONSTRAINT `placas_ibfk_5` FOREIGN KEY (`idSemaforo`) REFERENCES `semaforo` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
--- Volcando datos para la tabla daddb.placas: ~0 rows (aproximadamente)
+-- Volcando datos para la tabla daddb.placas: ~1 rows (aproximadamente)
 DELETE FROM `placas`;
+INSERT INTO `placas` (`id`, `idSensor1`, `idSensor2`, `idServo`, `idLed`, `idSemaforo`) VALUES
+	(1, 1, NULL, NULL, NULL, NULL);
 
 -- Volcando estructura para tabla daddb.semaforo
 CREATE TABLE IF NOT EXISTS `semaforo` (
@@ -83,10 +85,13 @@ CREATE TABLE IF NOT EXISTS `sensor1` (
   PRIMARY KEY (`id`),
   KEY `idPlaca` (`idPlaca`),
   CONSTRAINT `sensor1_ibfk_1` FOREIGN KEY (`idPlaca`) REFERENCES `placas` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
--- Volcando datos para la tabla daddb.sensor1: ~0 rows (aproximadamente)
+-- Volcando datos para la tabla daddb.sensor1: ~2 rows (aproximadamente)
 DELETE FROM `sensor1`;
+INSERT INTO `sensor1` (`id`, `status`, `timestamp`, `value`, `idPlaca`) VALUES
+	(1, 1, 1121313, 1, 1),
+	(2, 1, 9291, 1, 1);
 
 -- Volcando estructura para tabla daddb.sensor2
 CREATE TABLE IF NOT EXISTS `sensor2` (
