@@ -1,2 +1,1 @@
-# ProyectoDAD
-Proyecto DAD - Iván Jiménez Contreras y Samuel Fernández Roldán
+![Texto Alternativo](logo.png)
