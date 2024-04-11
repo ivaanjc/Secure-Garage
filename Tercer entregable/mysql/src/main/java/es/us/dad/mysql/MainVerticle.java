@@ -402,7 +402,7 @@ public class MainVerticle extends AbstractVerticle {
 	            JsonArray result = new JsonArray();
 	            for (Row elem : resultSet) {
 	                result.add(JsonObject.mapFrom(new PlacaEntity(
-	                        elem.getInteger("idPlaca"),
+	                        elem.getInteger("id"),
 	                        elem.getInteger("idSensor1"),
 	                        elem.getInteger("idSensor2"),
 	                        elem.getInteger("idServo"),
@@ -430,7 +430,7 @@ public class MainVerticle extends AbstractVerticle {
 	                            JsonArray result = new JsonArray();
 	                            for (Row elem : resultSet) {
 	                                result.add(JsonObject.mapFrom(new PlacaEntity(
-	                                        elem.getInteger("idPlaca"),
+	                                        elem.getInteger("id"),
 	                                        elem.getInteger("idSensor1"),
 	                                        elem.getInteger("idSensor2"),
 	                                        elem.getInteger("idServo"),
@@ -461,7 +461,7 @@ public class MainVerticle extends AbstractVerticle {
 	                    JsonArray result = new JsonArray();
 	                    for (Row elem : resultSet) {
 	                        result.add(JsonObject.mapFrom(new PlacaEntity(
-	                                elem.getInteger("idPlaca"),
+	                                elem.getInteger("id"),
 	                                elem.getInteger("idSensor1"),
 	                                elem.getInteger("idSensor2"),
 	                                elem.getInteger("idServo"),
