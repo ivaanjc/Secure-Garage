@@ -5,3 +5,4 @@
 # ACTUALIZACIONES DEL PROYECTO
 - <b>11/04/2024 16:00</b>: Añadido el Entregable 3 casi completo, aún falta completar el MainVerticle.java.
 - <b>12/04/2024 12:40</b>: Añadidos las funciones para actualizar una tabla.
+- <b>12/04/2024 13:48</b>: Descargar driver para que el PC reconozca la placa: https://www.silabs.com/documents/public/software/CP210x_Universal_Windows_Driver.zip
