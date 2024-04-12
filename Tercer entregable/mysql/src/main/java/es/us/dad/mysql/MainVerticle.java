@@ -24,36 +24,69 @@ public class MainVerticle extends AbstractVerticle {
 
 		mySqlClient = MySQLPool.pool(vertx, connectOptions, poolOptions);
 		//Para las placas
+		
 		//insertPlacas(poner parametros)
 		//getAllPlacas();
 		//getAllWithConnection();
 		
 		//Para sensor 1
+		
 		//getAllSensor1();
-		getSensor1ById(2);
+		//getSensor1ById(2);
 		//insertSensor1(2, 1, (long)9291, 1.0, 1);
+		//updateSensor1(2, "timestamp", 78910, 1);
 		//Para sensor2
 		//insertSensor2(poner los parametros)
 		//getAllSensor2();
 		//getSensor2ById(id);
 		
 		//Para led
-		//insertLed(parametros aqui)
-		//getAllLeds():
+		
+		//updateLed(idled, colunma a modificar, timestamp, value(double), idPlaca);
+		//insertLed(parametros aqui);
+		//getAllLeds();
 		//getLedById(id);
 		
 		//Para el semaforo
+		//updateSemaforo(idsemaforo, colunma a modificar, timestamp, value(double), idPlaca);
 		//insertSemaforo(parametros)
 		//getAllSemaforos();
 		//getSemaforoById(id);
 		
 		//Para el servo
-		//insertServo(parametros);
+		
+		//updateServo(idservo, colunma a modificar, timestamp, value(double), idPlaca);
+		//insertServo(2, 1, (long)9291, 1.0, 1);
 		//getAllServo();
 		//getServoById(id);
 
 	}
+	
 	//CODIGO PARA SENSOR1
+	
+	private void updateSensor1(Integer id, String columnName, Object newValue, Integer idPlaca) {
+	    mySqlClient.getConnection(connection -> {
+	        if (connection.succeeded()) {
+	            String sql = "UPDATE daddb.sensor1 SET " + columnName + " = ? WHERE id = ? AND idPlaca = ?";
+	            connection.result().preparedQuery(sql, Tuple.of(newValue, id, idPlaca), updateRes -> {
+	                if (updateRes.succeeded()) {
+	                    int numRowsUpdated = updateRes.result().rowCount();
+	                    if (numRowsUpdated > 0) {
+	                        System.out.println("Se ha actualizado el valor correctamente");
+	                    } else {
+	                        System.out.println("No se encontró ningún registro para actualizar");
+	                    }
+	                } else {
+	                    System.out.println("Error al actualizar el valor: " + updateRes.cause().getLocalizedMessage());
+	                }
+	                connection.result().close();
+	            });
+	        } else {
+	            System.out.println("Error al conectar la base de datos: " + connection.cause().getLocalizedMessage());
+	        }
+	    });
+	}
+
 	private void insertSensor1(Integer id, Integer status, Long timestamp, Double value, Integer idPlaca) {
 	    mySqlClient.getConnection(connection -> {
 	        if (connection.succeeded()) {
@@ -117,6 +150,29 @@ public class MainVerticle extends AbstractVerticle {
 	    });
 	}
 //CODIGO PARA SENSOR2
+	
+	private void updateSensor2(Integer id, String columnName, Object newValue, Integer idPlaca) {
+	    mySqlClient.getConnection(connection -> {
+	        if (connection.succeeded()) {
+	            String sql = "UPDATE daddb.sensor2 SET " + columnName + " = ? WHERE id = ? AND idPlaca = ?";
+	            connection.result().preparedQuery(sql, Tuple.of(newValue, id, idPlaca), updateRes -> {
+	                if (updateRes.succeeded()) {
+	                    int numRowsUpdated = updateRes.result().rowCount();
+	                    if (numRowsUpdated > 0) {
+	                        System.out.println("Se ha actualizado el valor correctamente");
+	                    } else {
+	                        System.out.println("No se encontró ningún registro para actualizar");
+	                    }
+	                } else {
+	                    System.out.println("Error al actualizar el valor: " + updateRes.cause().getLocalizedMessage());
+	                }
+	                connection.result().close();
+	            });
+	        } else {
+	            System.out.println("Error al conectar la base de datos: " + connection.cause().getLocalizedMessage());
+	        }
+	    });
+	}
 	
 	private void insertSensor2(Integer id, Integer status, Long timestamp, Double value, Integer idPlaca) {
 	    mySqlClient.getConnection(connection -> {
@@ -182,6 +238,29 @@ public class MainVerticle extends AbstractVerticle {
 	}
 //CODIGO PARA SERVO
 	
+	private void updateServo(Integer id, String columnName, Object newValue, Integer idPlaca) {
+	    mySqlClient.getConnection(connection -> {
+	        if (connection.succeeded()) {
+	            String sql = "UPDATE daddb.servo SET " + columnName + " = ? WHERE id = ? AND idPlaca = ?";
+	            connection.result().preparedQuery(sql, Tuple.of(newValue, id, idPlaca), updateRes -> {
+	                if (updateRes.succeeded()) {
+	                    int numRowsUpdated = updateRes.result().rowCount();
+	                    if (numRowsUpdated > 0) {
+	                        System.out.println("Se ha actualizado el valor correctamente");
+	                    } else {
+	                        System.out.println("No se encontró ningún registro para actualizar");
+	                    }
+	                } else {
+	                    System.out.println("Error al actualizar el valor: " + updateRes.cause().getLocalizedMessage());
+	                }
+	                connection.result().close();
+	            });
+	        } else {
+	            System.out.println("Error al conectar la base de datos: " + connection.cause().getLocalizedMessage());
+	        }
+	    });
+	}
+	
 	private void insertServo(Integer id, Integer status, Long timestamp, Double value, Integer idPlaca) {
 	    mySqlClient.getConnection(connection -> {
 	        if (connection.succeeded()) {
@@ -245,6 +324,29 @@ public class MainVerticle extends AbstractVerticle {
 	    });
 	}
 //CODIGO PARA LED
+	private void updateLed(Integer id, String columnName, Object newValue, Integer idPlaca) {
+	    mySqlClient.getConnection(connection -> {
+	        if (connection.succeeded()) {
+	            String sql = "UPDATE daddb.led SET " + columnName + " = ? WHERE id = ? AND idPlaca = ?";
+	            connection.result().preparedQuery(sql, Tuple.of(newValue, id, idPlaca), updateRes -> {
+	                if (updateRes.succeeded()) {
+	                    int numRowsUpdated = updateRes.result().rowCount();
+	                    if (numRowsUpdated > 0) {
+	                        System.out.println("Se ha actualizado el valor correctamente");
+	                    } else {
+	                        System.out.println("No se encontró ningún registro para actualizar");
+	                    }
+	                } else {
+	                    System.out.println("Error al actualizar el valor: " + updateRes.cause().getLocalizedMessage());
+	                }
+	                connection.result().close();
+	            });
+	        } else {
+	            System.out.println("Error al conectar la base de datos: " + connection.cause().getLocalizedMessage());
+	        }
+	    });
+	}
+
 	
 	private void insertLed(Integer id, Integer status, Long timestamp, Double value, Integer idPlaca) {
 	    mySqlClient.getConnection(connection -> {
@@ -308,6 +410,30 @@ public class MainVerticle extends AbstractVerticle {
 	    });
 	}
 //CODIGO PARA SEMAFOROS
+	
+	private void updateSemaforo(Integer id, String columnName, Object newValue, Integer idPlaca) {
+	    mySqlClient.getConnection(connection -> {
+	        if (connection.succeeded()) {
+	            String sql = "UPDATE daddb.semaforo SET " + columnName + " = ? WHERE id = ? AND idPlaca = ?";
+	            connection.result().preparedQuery(sql, Tuple.of(newValue, id, idPlaca), updateRes -> {
+	                if (updateRes.succeeded()) {
+	                    int numRowsUpdated = updateRes.result().rowCount();
+	                    if (numRowsUpdated > 0) {
+	                        System.out.println("Se ha actualizado el valor correctamente");
+	                    } else {
+	                        System.out.println("No se encontró ningún registro para actualizar");
+	                    }
+	                } else {
+	                    System.out.println("Error al actualizar el valor: " + updateRes.cause().getLocalizedMessage());
+	                }
+	                connection.result().close();
+	            });
+	        } else {
+	            System.out.println("Error al conectar la base de datos: " + connection.cause().getLocalizedMessage());
+	        }
+	    });
+	}
+
 	
 	private void insertSemaforo(Integer id, Integer status, Long timestamp, Double value, Integer idPlaca) {
 	    mySqlClient.getConnection(connection -> {
@@ -402,7 +528,7 @@ public class MainVerticle extends AbstractVerticle {
 	            JsonArray result = new JsonArray();
 	            for (Row elem : resultSet) {
 	                result.add(JsonObject.mapFrom(new PlacaEntity(
-	                        elem.getInteger("id"),
+	                        elem.getInteger("idPlaca"),
 	                        elem.getInteger("idSensor1"),
 	                        elem.getInteger("idSensor2"),
 	                        elem.getInteger("idServo"),
@@ -430,7 +556,7 @@ public class MainVerticle extends AbstractVerticle {
 	                            JsonArray result = new JsonArray();
 	                            for (Row elem : resultSet) {
 	                                result.add(JsonObject.mapFrom(new PlacaEntity(
-	                                        elem.getInteger("id"),
+	                                        elem.getInteger("idPlaca"),
 	                                        elem.getInteger("idSensor1"),
 	                                        elem.getInteger("idSensor2"),
 	                                        elem.getInteger("idServo"),
@@ -461,7 +587,7 @@ public class MainVerticle extends AbstractVerticle {
 	                    JsonArray result = new JsonArray();
 	                    for (Row elem : resultSet) {
 	                        result.add(JsonObject.mapFrom(new PlacaEntity(
-	                                elem.getInteger("id"),
+	                                elem.getInteger("idPlaca"),
 	                                elem.getInteger("idSensor1"),
 	                                elem.getInteger("idSensor2"),
 	                                elem.getInteger("idServo"),
