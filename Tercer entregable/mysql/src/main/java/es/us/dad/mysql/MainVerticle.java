@@ -33,7 +33,7 @@ public class MainVerticle extends AbstractVerticle {
 		
 		//getAllSensor1();
 		//getSensor1ById(2);
-		//insertSensor1(2, 1, (long)9291, 1.0, 1);
+		insertSensor1(3, 1, (long)9291, 1.0, 1);
 		//updateSensor1(2, "timestamp", 78910, 1);
 		//Para sensor2
 		//insertSensor2(poner los parametros)
